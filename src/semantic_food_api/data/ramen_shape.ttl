@@ -1,0 +1,85 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix food: <https://example.org/food#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+food:RamenShape
+    a sh:NodeShape ;
+    sh:targetClass food:RamenOrder ;
+
+    sh:property [
+        sh:path food:customerName ;
+        sh:name "Customer name" ;
+        sh:description "Name of the customer placing the order." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Customer name is required." ;
+    ] ;
+
+    sh:property [
+        sh:path food:broth ;
+        sh:name "Broth" ;
+        sh:description "Ramen broth type." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "shoyu"^^xsd:string
+            "miso"^^xsd:string
+            "tonkotsu"^^xsd:string
+            "vegan"^^xsd:string
+        ) ;
+        sh:message "Broth must be one of: shoyu, miso, tonkotsu, vegan." ;
+    ] ;
+
+    sh:property [
+        sh:path food:noodleFirmness ;
+        sh:name "Noodle firmness" ;
+        sh:description "Preferred noodle texture." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "soft"^^xsd:string
+            "regular"^^xsd:string
+            "firm"^^xsd:string
+        ) ;
+        sh:message "Noodle firmness must be one of: soft, regular, firm." ;
+    ] ;
+
+    sh:property [
+        sh:path food:toppings ;
+        sh:name "Toppings" ;
+        sh:description "Optional ramen toppings." ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "egg"^^xsd:string
+            "nori"^^xsd:string
+            "corn"^^xsd:string
+            "bamboo"^^xsd:string
+            "tofu"^^xsd:string
+        ) ;
+        sh:message "Toppings must be selected from: egg, nori, corn, bamboo, tofu." ;
+    ] ;
+
+    sh:property [
+        sh:path food:spiceLevel ;
+        sh:name "Spice level" ;
+        sh:description "Spice level from 0 to 5." ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 5 ;
+        sh:message "Spice level must be an integer between 0 and 5." ;
+    ] ;
+
+    sh:property [
+        sh:path food:vegetarian ;
+        sh:name "Vegetarian" ;
+        sh:description "Whether the order should be vegetarian." ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Vegetarian must be true or false." ;
+    ] .

@@ -1,0 +1,8 @@
+{
+  "customerName": "Abhishek",
+  "broth": "miso",
+  "noodleFirmness": "firm",
+  "toppings": ["egg", "nori"],
+  "spiceLevel": 3,
+  "vegetarian": false
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "food": "https://example.org/food#",
+    "schema": "https://schema.org/",
+    "name": "schema:name",
+    "description": "schema:description",
+    "customerName": "food:customerName",
+    "size": "food:size",
+    "protein": "food:protein",
+    "sauce": "food:sauce",
+    "extras": "food:extras",
+    "spiceLevel": "food:spiceLevel"
+  },
+  "@id": "food:FrenchTacosOrder",
+  "@type": "schema:CreateAction",
+  "name": "French Tacos Order",
+  "description": "Configurable order form for French Tacos."
+}

@@ -1,0 +1,88 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix food: <https://example.org/food#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+food:FrenchTacosShape
+    a sh:NodeShape ;
+    sh:targetClass food:FrenchTacosOrder ;
+
+    sh:property [
+        sh:path food:customerName ;
+        sh:name "Customer name" ;
+        sh:description "Name of the customer placing the order." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Customer name is required." ;
+    ] ;
+
+    sh:property [
+        sh:path food:size ;
+        sh:name "Size" ;
+        sh:description "Size of the French Tacos." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "small"^^xsd:string
+            "medium"^^xsd:string
+            "large"^^xsd:string
+        ) ;
+        sh:message "Size must be one of: small, medium, large." ;
+    ] ;
+
+    sh:property [
+        sh:path food:protein ;
+        sh:name "Protein" ;
+        sh:description "Main protein or filling." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "chicken"^^xsd:string
+            "beef"^^xsd:string
+            "falafel"^^xsd:string
+        ) ;
+        sh:message "Protein must be one of: chicken, beef, falafel." ;
+    ] ;
+
+    sh:property [
+        sh:path food:sauce ;
+        sh:name "Sauce" ;
+        sh:description "Primary sauce for the French Tacos." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "algerian"^^xsd:string
+            "samurai"^^xsd:string
+            "garlic"^^xsd:string
+            "bbq"^^xsd:string
+        ) ;
+        sh:message "Sauce must be one of: algerian, samurai, garlic, bbq." ;
+    ] ;
+
+    sh:property [
+        sh:path food:extras ;
+        sh:name "Extras" ;
+        sh:description "Optional extras." ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "cheese"^^xsd:string
+            "fries"^^xsd:string
+            "egg"^^xsd:string
+        ) ;
+        sh:message "Extras must be selected from: cheese, fries, egg." ;
+    ] ;
+
+    sh:property [
+        sh:path food:spiceLevel ;
+        sh:name "Spice level" ;
+        sh:description "Spice level from 0 to 3." ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 3 ;
+        sh:message "Spice level must be an integer between 0 and 3." ;
+    ] .

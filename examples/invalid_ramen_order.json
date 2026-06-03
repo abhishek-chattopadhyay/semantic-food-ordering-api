@@ -1,0 +1,8 @@
+{
+  "customerName": "Abhishek",
+  "broth": "carbonara",
+  "noodleFirmness": "extra-firm",
+  "toppings": ["egg"],
+  "spiceLevel": 99,
+  "vegetarian": false
+}

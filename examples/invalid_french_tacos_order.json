@@ -1,0 +1,8 @@
+{
+  "customerName": "Abhishek",
+  "size": "extra-large",
+  "protein": "paneer",
+  "sauce": "garlic",
+  "extras": ["cheese"],
+  "spiceLevel": 9
+}

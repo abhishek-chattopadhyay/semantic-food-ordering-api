@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "food": "https://example.org/food#",
+    "schema": "https://schema.org/",
+    "name": "schema:name",
+    "description": "schema:description",
+    "customerName": "food:customerName",
+    "broth": "food:broth",
+    "noodleFirmness": "food:noodleFirmness",
+    "toppings": "food:toppings",
+    "spiceLevel": "food:spiceLevel",
+    "vegetarian": "food:vegetarian"
+  },
+  "@id": "food:RamenOrder",
+  "@type": "schema:CreateAction",
+  "name": "Ramen Order",
+  "description": "Configurable order form for Ramen."
+}

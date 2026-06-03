@@ -1,0 +1,8 @@
+{
+  "customerName": "Abhishek",
+  "size": "medium",
+  "protein": "falafel",
+  "sauce": "garlic",
+  "extras": ["cheese", "fries"],
+  "spiceLevel": 2
+}
