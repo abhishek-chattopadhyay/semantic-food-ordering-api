@@ -1,0 +1,9 @@
+{
+  "customerName": "Abhishek",
+  "rice": "brown",
+  "beans": "black",
+  "protein": "tofu",
+  "salsa": "medium",
+  "guacamole": true,
+  "spiceLevel": 3
+}

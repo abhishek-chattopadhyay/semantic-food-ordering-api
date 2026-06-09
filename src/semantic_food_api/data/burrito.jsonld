@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "food": "https://example.org/food#",
+    "schema": "https://schema.org/",
+    "name": "schema:name",
+    "description": "schema:description",
+    "customerName": "food:customerName",
+    "rice": "food:rice",
+    "beans": "food:beans",
+    "protein": "food:protein",
+    "salsa": "food:salsa",
+    "guacamole": "food:guacamole",
+    "spiceLevel": "food:spiceLevel"
+  },
+  "@id": "food:BurritoOrder",
+  "@type": "schema:CreateAction",
+  "name": "Burrito Order",
+  "description": "Configurable order form for a Burrito."
+}

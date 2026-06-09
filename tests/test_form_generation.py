@@ -66,6 +66,35 @@ def test_generate_ramen_form() -> None:
     assert schema["properties"]["vegetarian"]["type"] == "boolean"
 
 
+def test_generate_burrito_form() -> None:
+    response = client.get("/dishes/burrito/form")
+
+    assert response.status_code == 200
+
+    form = response.json()
+    schema = form["schema"]
+
+    assert form["dish_id"] == "burrito"
+    assert form["title"] == "Burrito"
+
+    assert "customerName" in schema["required"]
+    assert "rice" in schema["required"]
+    assert "beans" in schema["required"]
+    assert "protein" in schema["required"]
+    assert "salsa" in schema["required"]
+    assert "guacamole" in schema["required"]
+    assert "spiceLevel" in schema["required"]
+
+    assert schema["properties"]["rice"]["enum"] == ["white", "brown", "none"]
+    assert schema["properties"]["beans"]["enum"] == ["black", "pinto", "none"]
+    assert schema["properties"]["protein"]["enum"] == ["chicken", "beef", "tofu"]
+    assert schema["properties"]["salsa"]["enum"] == ["mild", "medium", "hot"]
+
+    assert schema["properties"]["guacamole"]["type"] == "boolean"
+    assert schema["properties"]["spiceLevel"]["minimum"] == 0
+    assert schema["properties"]["spiceLevel"]["maximum"] == 5
+
+
 def test_generate_form_for_unknown_dish_returns_404() -> None:
     response = client.get("/dishes/unknown_dish/form")
 

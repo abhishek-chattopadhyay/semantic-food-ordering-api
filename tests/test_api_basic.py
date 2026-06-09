@@ -26,6 +26,7 @@ def test_list_dishes() -> None:
 
     assert "french_tacos" in dish_ids
     assert "ramen" in dish_ids
+    assert "burrito" in dish_ids
 
 
 def test_get_unknown_dish_returns_404() -> None:

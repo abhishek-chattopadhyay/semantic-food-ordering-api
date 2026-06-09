@@ -116,6 +116,55 @@ def test_invalid_ramen_order_returns_structured_errors() -> None:
     assert "spiceLevel" in error_fields
 
 
+def test_valid_burrito_order_passes_validation() -> None:
+    payload = {
+        "customerName": "Abhishek",
+        "rice": "brown",
+        "beans": "black",
+        "protein": "tofu",
+        "salsa": "medium",
+        "guacamole": True,
+        "spiceLevel": 3,
+    }
+
+    response = client.post("/dishes/burrito/orders", json=payload)
+
+    assert response.status_code == 200
+
+    result = response.json()
+    assert result["valid"] is True
+    assert result["dish_id"] == "burrito"
+    assert result["errors"] == []
+
+
+def test_invalid_burrito_order_returns_structured_errors() -> None:
+    payload = {
+        "customerName": "Abhishek",
+        "rice": "yellow",
+        "beans": "kidney",
+        "protein": "paneer",
+        "salsa": "volcanic",
+        "guacamole": True,
+        "spiceLevel": 9,
+    }
+
+    response = client.post("/dishes/burrito/orders", json=payload)
+
+    assert response.status_code == 200
+
+    result = response.json()
+    assert result["valid"] is False
+    assert result["dish_id"] == "burrito"
+
+    error_fields = {error["field"] for error in result["errors"]}
+
+    assert "rice" in error_fields
+    assert "beans" in error_fields
+    assert "protein" in error_fields
+    assert "salsa" in error_fields
+    assert "spiceLevel" in error_fields
+
+
 def test_order_for_unknown_dish_returns_404() -> None:
     payload = {
         "customerName": "Abhishek",

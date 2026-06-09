@@ -16,6 +16,11 @@ DISHES: dict[str, DishSummary] = {
         label="Ramen",
         description="Configurable ramen order with broth, noodle firmness, toppings, and spice level.",
     ),
+    "burrito": DishSummary(
+        id="burrito",
+        label="Burrito",
+        description="Configurable burrito order with rice, beans, protein, salsa, guacamole, and spice level.",
+    ),
 }
 
 
@@ -31,6 +36,12 @@ DISH_ARTIFACTS: dict[str, DishArtifacts] = {
         jsonld_path=str(DATA_DIR / "ramen.jsonld"),
         shacl_path=str(DATA_DIR / "ramen_shape.ttl"),
         target_class="https://example.org/food#RamenOrder",
+    ),
+    "burrito": DishArtifacts(
+        dish_id="burrito",
+        jsonld_path=str(DATA_DIR / "burrito.jsonld"),
+        shacl_path=str(DATA_DIR / "burrito_shape.ttl"),
+        target_class="https://example.org/food#BurritoOrder",
     ),
 }
 

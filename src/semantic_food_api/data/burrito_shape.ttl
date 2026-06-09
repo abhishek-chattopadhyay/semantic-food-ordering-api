@@ -1,0 +1,99 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix food: <https://example.org/food#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+food:BurritoShape
+    a sh:NodeShape ;
+    sh:targetClass food:BurritoOrder ;
+
+    sh:property [
+        sh:path food:customerName ;
+        sh:name "Customer name" ;
+        sh:description "Name of the customer placing the order." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Customer name is required." ;
+    ] ;
+
+    sh:property [
+        sh:path food:rice ;
+        sh:name "Rice" ;
+        sh:description "Rice choice for the burrito." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "white"^^xsd:string
+            "brown"^^xsd:string
+            "none"^^xsd:string
+        ) ;
+        sh:message "Rice must be one of: white, brown, none." ;
+    ] ;
+
+    sh:property [
+        sh:path food:beans ;
+        sh:name "Beans" ;
+        sh:description "Bean choice for the burrito." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "black"^^xsd:string
+            "pinto"^^xsd:string
+            "none"^^xsd:string
+        ) ;
+        sh:message "Beans must be one of: black, pinto, none." ;
+    ] ;
+
+    sh:property [
+        sh:path food:protein ;
+        sh:name "Protein" ;
+        sh:description "Main protein or filling." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "chicken"^^xsd:string
+            "beef"^^xsd:string
+            "tofu"^^xsd:string
+        ) ;
+        sh:message "Protein must be one of: chicken, beef, tofu." ;
+    ] ;
+
+    sh:property [
+        sh:path food:salsa ;
+        sh:name "Salsa" ;
+        sh:description "Salsa heat level." ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "mild"^^xsd:string
+            "medium"^^xsd:string
+            "hot"^^xsd:string
+        ) ;
+        sh:message "Salsa must be one of: mild, medium, hot." ;
+    ] ;
+
+    sh:property [
+        sh:path food:guacamole ;
+        sh:name "Guacamole" ;
+        sh:description "Whether guacamole should be added." ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Guacamole must be true or false." ;
+    ] ;
+
+    sh:property [
+        sh:path food:spiceLevel ;
+        sh:name "Spice level" ;
+        sh:description "Spice level from 0 to 5." ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 5 ;
+        sh:message "Spice level must be an integer between 0 and 5." ;
+    ] .
